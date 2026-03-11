@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Retrieve Item - Scan & Store</title>
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/static/style.css">
+ </head>
+ <header class="site-header">
+ <img src="{{ url_for('static', filename='logo.png') }}"
+ alt="Scan & Store Logo" class="logo">
+ </header>
+ <body>
+ <h1>Retrieve Your Stored Item</h1>
+
+ <div class="ticket-card">
+ <div class="ticket-header">
+ <p class="ticket-subtitle">QR-Based Cloakroom System</p>
+ </div>
+
+ <div class="ticket-body">
+ {% if not details %}
+ <form method="POST">
+ <p>Please enter your QR Token to retrieve your item:</p>
+ <input type="text" name="token" placeholder="Enter your token" required><br> <input type="submit" value="Retrieve Item">
+ </form>
+
+ {% if message %}
+ <div class="ticket-info" style="margin-top: 20px;">
+ <p><strong>{{ message }}</strong></p>
+ </div>
+ {% endif %}
+ {% else %}
+ <div class="ticket-info">
+ <p><strong>{{ message }}</strong></p>
+ <hr>
+ <p><strong>Token:</strong> {{ details.token }}</p>
+ <p><strong>Name:</strong> {{ details.name }}</p>
+ <p><strong>Item:</strong> {{ details.item_desc }}</p>
+ <p><strong>Stored At:</strong> {{ details.time_in }}</p>
+ <p><strong>Retrieved At:</strong> {{ details.time_out }}</p>
+ </div>
+ {% endif %}
+ </div>
+ <div class="ticket-footer">
+ <p>Handled by Scan & Store | Secure Cloakroom System</p>
+ </div>
+ </div>
+
+ <a href="/" class="home-btn">Back to Home</a>
+ </body>
+ </html>
+
+
+

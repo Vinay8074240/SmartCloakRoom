@@ -1,0 +1,47 @@
+<!DOCTYPE html> 
+<html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-
+scale=1.0"> 
+<title>QR Ticket - Scan & Store</title>
+ <link href="https://fonts.googleapis.com/css2?
+family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/static/style.css">
+ </head>
+ <header class="site-header"> 
+<img src="{{ url_for('static', filename='logo.png') }}" alt="Scan & Store Logo" class="logo">
+ </header> 
+<body> 
+<h1>Your Digital Cloakroom Ticket</h1> 
+
+<div class="ticket-card"> 
+ <div class="ticket-header"> 
+  <h2>Scan & Store</h2>
+  <p class="ticket-subtitle">QR-Based Cloakroom System</p> 
+</div> 
+
+<div class="ticket-body">
+ <img src="/{{ qr_path }}" alt="QR Code">
+ <div class="ticket-info">
+ <p><strong>Token:</strong> {{ token }}</p>
+ <p><strong>Customer Name:</strong> {{ name }}</p>
+ <p><strong>Item:</strong> {{ item_desc }}</p>
+ <p class="note">Please scan this QR code at the counter for 
+retrieval.</p> 
+ </div> 
+</div> 
+
+<div class="ticket-footer">
+ <p>Generated on: <span id="timestamp"></span></p>
+ </div>
+ </div>
+
+ <a href="/" class="home-btn">Back to Home</a>
+
+ <script>
+ // Display generation timestamp   document.getElementById("timestamp").innerText = new 
+Date().toLocaleString(); 
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+ <html> 
+<head>
+ <title>Store Item</title> 
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"> 
+<link rel="stylesheet" href="/static/style.css"> 
+</head> 
+<header class="site-header">
+ <img src="{{ url_for('static', filename='logo.png') }}" alt="Scan & Store Logo" class="logo"> 
+</header>
+ <body> 
+<h2>Store Item</h2> 
+<form method="POST">
+ Customer Name: <input type="text" name="name" required><br><br> 
+Item Description: <input type="text" name="item_desc" required>
+<br><br> 
+<input type="submit" value="Generate QR">
+ </form>
+ </body> 
+</html> 
+
